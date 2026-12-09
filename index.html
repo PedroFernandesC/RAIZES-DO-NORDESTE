@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raízes do Nordeste</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>[hidden]{display:none!important}</style>
+</head>
+
+<body>
+
+<div class="flags" aria-hidden="true"></div>
+<!-- Menu da parte de cima do site -->
+<nav class="abas" aria-label="Navegação principal"><div>
+  <a href="index.html" aria-current="page">Cardápio</a>
+  <a href="empresa.html">Login Colaborador</a>
+</div></nav>
+
+<main class="wrap">
+  <h1>Raízes do Nordeste</h1>
+  <p class="muted">Culinária nordestina. Comida caseira. Feita por nordestinos.</p>
+
+  <!-- Aviso de privacidade quando entra no site -->
+  <div class="notice" id="aviso">
+    <p><strong>Privacidade:</strong> você pode pedir com ou sem login. Sem login, informe um e-mail para enviarmos o comprovante. </p>
+    <button type="button" id="ciente">Entendi</button>
+  </div>
+
+  <!-- Unidade e canal de atendimento -->
+  <div class="fields">
+    <label>Unidade<select id="unidade"><option>Recife</option><option>Salvador</option><option>Fortaleza</option></select></label>
+    <label>Canal de atendimento<select id="canal"><option value="web">Web</option><option value="app">App</option><option value="totem">Totem</option><option value="balcao">Balcão</option><option value="pickup">Pickup (retirada)</option></select></label>
+    <label id="boxHora" hidden>Horário de retirada<input type="time" id="hora"></label>
+    <label id="boxOp" hidden>Código do atendente<input id="atendente" placeholder="Ex.: AT01" maxlength="4"></label>
+  </div>
+
+  <div class="grid">
+    <div class="col">
+      <!-- Cardápio -->
+      <section class="box"><h2 id="tituloMenu">Cardápio</h2><div id="menu"></div></section>
+
+      <!-- Programa de fidelidade -->
+      <section class="box">
+        <h2>Fidelidade</h2>
+        <p class="muted">Ganhe 1 ponto por real gasto. A cada 100 pontos valem R$ 10,00.</p>
+        <label class="check"><input type="checkbox" id="consent"> <span>Autorizo o uso do meu e-mail para acumular e resgatar pontos</span></label>
+        <button type="button" id="entrar">Participar</button>
+        <button type="button" class="alt" id="revogar">Sair do programa</button>
+        <p class="msg" id="msgFid" role="status"></p>
+        <details><summary>Aviso de privacidade (LGPD)</summary>
+          <p><strong>Dados coletados:</strong> e-mail e senha.<br><strong>Finalidades:</strong> acesso à conta, comprovante de compra e programa de fidelidade.<br><strong>Bases legais:</strong> execução do pedido (conta e comprovante) e consentimento (fidelidade).<br><strong>Retenção:</strong> até você excluir a conta.<br><strong>Compartilhamento:</strong> nenhum neste protótipo.<br><strong>Seus direitos:</strong> acessar, excluir e revogar o consentimento.</p>
+        </details>
+      </section>
+    </div>
+
+    <div class="col">
+      <!-- Login e cadastro -->
+      <section class="box">
+        <h2>Sua conta</h2>
+        <form id="formLogin" novalidate>
+          <label>E-mail<input type="email" id="email" autocomplete="username" placeholder="cliente@exemplo.com"></label>
+          <label style="margin-block:10px">Senha (mínimo de 8 caracteres)<input type="password" id="senha" autocomplete="current-password"></label>
+          <button type="submit" id="login">Entrar</button>
+          <button type="button" class="alt" id="criar">Criar conta</button>
+          <p class="muted" style="margin-top:8px">Use e-mail e senha fictícios.</p>
+        </form>
+        <div id="logado" hidden>
+          <p id="quem"></p>
+          <button type="button" class="alt" id="sair">Sair</button>
+          <button type="button" class="alt" id="ver">Ver meus dados</button>
+          <button type="button" class="alt" id="excluir">Excluir conta</button>
+        </div>
+        <p class="msg" id="msgConta" role="status"></p>
+      </section>
+
+      <!-- Carrinho e pagamento -->
+      <section class="box">
+        <h2>Seu pedido</h2>
+        <div id="carrinho"></div>
+        <label>Cupom<input id="cupom" placeholder="Ex.: RAIZES10"></label>
+        <label class="check"><input type="checkbox" id="resgatar"> <span>Resgatar 100 pontos</span></label>
+        <div id="totais"></div>
+        <div id="semLogin" style="margin-bottom:10px">
+          <p class="muted">Sem login? Informe um e-mail para receber o comprovante de compra.</p>
+          <label>E-mail para o comprovante<input type="email" id="emailComprovante" autocomplete="email" placeholder="voce@exemplo.com"></label>
+        </div>
+        <label>Forma de pagamento<select id="forma"><option value="">Selecione</option><option>Pix</option><option>Cartão</option><option>Dinheiro no caixa</option></select></label>
+        <p style="margin-top:12px"><button type="button" id="pagar">Finalizar pedido</button></p>
+        <p class="msg" id="msg" role="status"></p>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="dados.js"></script><script src="script.js"></script>
+</body>
+
+</html>

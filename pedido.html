@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acompanhar pedido</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="flags" aria-hidden="true"></div>
+<main class="wrap" style="max-width:600px">
+  <h1>Acompanhe seu pedido</h1>
+  <p class="muted" id="resumo"></p>
+  <section class="box">
+    <!-- As etapas são linkadas a partir do pedido.js -->
+    <ol class="etapas" id="etapas"></ol>
+    <p class="msg ok" id="status" role="status"></p>
+    <a class="botao" href="index.html">Voltar ao cardápio</a>
+  </section>
+</main>
+<script src="pedido.js"></script>
+</body>
+</html>

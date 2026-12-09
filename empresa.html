@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área do Colaborador</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>[hidden]{display:none!important}</style>
+</head>
+
+<body>
+<!-- Menu da parte superior do site -->
+<nav class="abas" aria-label="Navegação principal"><div>
+  <a href="index.html">Cardápio</a>
+  <a href="empresa.html" aria-current="page">Login Colaborador</a>
+</div></nav>
+<main class="wrap">
+  <h1>Área do Colaborador</h1>
+
+  <!-- Tela de Login -->
+  <section class="box" id="acesso" style="max-width:420px">
+    <form id="formMat" novalidate>
+      <label>5 primeiros dígitos do CPF<input id="cpf" inputmode="numeric" placeholder="Ex.: 12345" maxlength="5" autocomplete="off"></label>
+      <p style="margin-top:12px"><button type="submit">Acessar</button></p>
+      <p class="msg erro" id="erro" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Painel de Login -->
+  <div id="painel" hidden>
+    <p id="quem"></p>
+    <button type="button" class="alt" id="sair">Sair</button>
+    <div class="lojas" id="lojas" role="group" aria-label="Escolher loja"></div>
+    <div class="col">
+      <section class="box"><h2>Relatório Financeiro (últimos 7 dias)</h2><div class="kpis" id="kpis"></div><div class="tabela" id="financeiro"></div></section>
+      <section class="box"><h2>Produtos mais consumidos</h2><div class="tabela" id="produtos"></div></section>
+      <section class="box"><h2>Vendas Recentes</h2><div class="tabela" id="vendas"></div></section>
+      <section class="box"><h2>Funcionários</h2><div class="tabela" id="equipe"></div></section>
+    </div>
+  </div>
+</main>
+<script src="dados.js"></script><script src="empresa.js"></script>
+
+</body>
+</html>
